@@ -1,0 +1,9 @@
+{# Reusable language dropdown. Set select_id before including (select_label is optional).
+   The "js-lang" class lets ui.js keep every dropdown in sync and remember the choice. #}
+<label class="form-label sb-label" for="{{ select_id }}">{{ select_label|default('Output language') }}</label>
+<select class="form-select sb-select js-lang" id="{{ select_id }}">
+  <option value="en">English</option>
+  <option value="ml">Malayalam (മലയാളം)</option>
+  <option value="hi">Hindi (हिन्दी)</option>
+  <option value="ta">Tamil (தமிழ்)</option>
+</select>

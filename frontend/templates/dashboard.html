@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | SignBridge{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="row align-items-end gy-3">
+      <div class="col-lg-8">
+        <h1 class="page-title">Welcome to SignBridge</h1>
+        <p class="page-lead">Start the camera, pick a language, or open the conversation panel. Everything you recognise is saved to your history.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a class="btn btn-sb btn-lg" href="{{ url_for('pages.recognize') }}"><i class="bi bi-camera-video me-2"></i>Start recognition</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sb-section pt-0">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Left column: workspace + tools -->
+      <div class="col-lg-8">
+        <div class="panel mb-4">
+          <div class="panel-head">
+            <h2 class="panel-title">Recognition workspace</h2>
+            <span class="tag tag-demo">Demo mode</span>
+          </div>
+          <div class="workspace-preview">
+            <i class="bi bi-camera-video-off" aria-hidden="true"></i>
+            <p class="mb-1"><strong>Camera is off</strong></p>
+            <p class="text-muted mb-3">Open the workspace to turn on your webcam and see gesture text and confidence.</p>
+            <a class="btn btn-sb" href="{{ url_for('pages.recognize') }}">Open workspace</a>
+          </div>
+        </div>
+
+        <h2 class="h5 sb-subhead">Quick access</h2>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <a class="tool-link" href="{{ url_for('pages.recognize') }}">
+              <i class="bi bi-translate" aria-hidden="true"></i>
+              <span><strong>Translate recognised text</strong><small>Show it in English, Malayalam, Hindi or Tamil and speak it.</small></span>
+            </a>
+          </div>
+          <div class="col-sm-6">
+            <a class="tool-link" href="{{ url_for('pages.communicate') }}">
+              <i class="bi bi-chat-dots" aria-hidden="true"></i>
+              <span><strong>Two-way conversation</strong><small>Let the other person type a reply that you can read or hear.</small></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: language + history -->
+      <div class="col-lg-4">
+        <div class="panel mb-4">
+          <h2 class="panel-title mb-3">Language</h2>
+          {% set select_id = 'dash-lang' %}
+          {% include "_language_select.html" %}
+          <p class="form-text mt-2 mb-0">Used for translated text and for speech on every page.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Recent history</h2>
+            <a href="{{ url_for('pages.history') }}" class="small">View all</a>
+          </div>
+          <div class="empty empty-sm" id="recent-history">
+            <i class="bi bi-clock-history" aria-hidden="true"></i>
+            <p class="mb-0">Nothing here yet. Recognised text will appear after your first recognition.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

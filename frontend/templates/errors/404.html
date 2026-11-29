@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Page not found | SignBridge{% endblock %}
+
+{% block content %}
+<section class="sb-section">
+  <div class="container">
+    <div class="empty">
+      <i class="bi bi-signpost-split" aria-hidden="true"></i>
+      <h1 class="h3">Page not found</h1>
+      <p class="mb-3">The address you opened does not exist. Check the link, or go back to the dashboard.</p>
+      <a class="btn btn-sb" href="{{ url_for('pages.dashboard') }}">Go to dashboard</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

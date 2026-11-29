@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}History | SignBridge{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="row align-items-end gy-3">
+      <div class="col-md-8">
+        <h1 class="page-title">Recognition history</h1>
+        <p class="page-lead">Each record shows the recognised text, its language, the time and the recognition mode.</p>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <button type="button" class="btn btn-sb-outline" id="btn-clear-history" disabled>Clear history</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sb-section pt-0">
+  <div class="container">
+    <div class="panel">
+      <p class="text-danger mb-3" id="history-error" role="alert" hidden></p>
+
+      <div class="empty" id="history-empty">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <h2 class="h5">No history yet</h2>
+        <p class="mb-3">Recognised text will be listed here with its language, time and mode.</p>
+        <a class="btn btn-sb" href="{{ url_for('pages.recognize') }}">Open recognition workspace</a>
+      </div>
+
+      <div class="table-responsive" id="history-table-wrap" hidden>
+        <table class="table history-table align-middle mb-0">
+          <thead>
+            <tr><th scope="col">Recognised text</th><th scope="col">Language</th><th scope="col">Mode</th><th scope="col">Time</th></tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+      <p class="form-text mt-3 mb-0" id="history-count" hidden></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

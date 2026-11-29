@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}SignBridge | Indian Sign Language to text and speech{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <h1 class="hero-title">A bridge between signing and speaking.</h1>
+        <p class="hero-lead">SignBridge reads Indian Sign Language gestures through your webcam and turns them into text and speech in English, Malayalam, Hindi and Tamil. The other person replies by typing, and SignBridge reads it out.</p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <a class="btn btn-sb btn-lg" href="{{ url_for('pages.recognize') }}"><i class="bi bi-camera-video me-2"></i>Start communicating</a>
+          <a class="btn btn-sb-outline btn-lg" href="#how-it-works">See how it works</a>
+        </div>
+        <p class="hero-note"><i class="bi bi-info-circle me-1"></i>This is a prototype. Recognition runs in demo mode until the Indian Sign Language model is trained.</p>
+      </div>
+
+      <div class="col-lg-6">
+        <figure class="hero-figure" aria-labelledby="hero-caption">
+          <!-- A hand drawn as the 21 landmark points MediaPipe will detect in Phase 2 -->
+          <svg class="hand-svg" viewBox="0 0 300 340" role="img" aria-label="Illustration of a hand with 21 landmark points connected by lines">
+            <g class="hand-lines" fill="none" stroke="#2547C9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline pathLength="1" points="150,310 110,280 80,245 58,210 40,180"/>
+              <polyline pathLength="1" points="150,310 115,205 108,150 104,110 100,72"/>
+              <polyline pathLength="1" points="150,195 152,135 153,92 154,48"/>
+              <polyline pathLength="1" points="185,200 196,148 202,110 208,76"/>
+              <polyline pathLength="1" points="215,220 234,185 246,158 256,132"/>
+              <polyline pathLength="1" points="115,205 150,195 185,200 215,220 150,310"/>
+            </g>
+            <g class="hand-points" stroke="#2547C9" stroke-width="2.5">
+              <g fill="#fff">
+                <circle cx="150" cy="310" r="5"/><circle cx="110" cy="280" r="5"/><circle cx="80" cy="245" r="5"/><circle cx="58" cy="210" r="5"/>
+                <circle cx="115" cy="205" r="5"/><circle cx="108" cy="150" r="5"/><circle cx="104" cy="110" r="5"/>
+                <circle cx="150" cy="195" r="5"/><circle cx="152" cy="135" r="5"/><circle cx="153" cy="92" r="5"/>
+                <circle cx="185" cy="200" r="5"/><circle cx="196" cy="148" r="5"/><circle cx="202" cy="110" r="5"/>
+                <circle cx="215" cy="220" r="5"/><circle cx="234" cy="185" r="5"/><circle cx="246" cy="158" r="5"/>
+              </g>
+              <g fill="#E89B0C" stroke="#E89B0C">
+                <circle cx="40" cy="180" r="6.5"/><circle cx="100" cy="72" r="6.5"/><circle cx="154" cy="48" r="6.5"/><circle cx="208" cy="76" r="6.5"/><circle cx="256" cy="132" r="6.5"/>
+              </g>
+            </g>
+          </svg>
+          <dl class="hero-output">
+            <div><dt>Sign</dt><dd>Thank you</dd></div>
+            <div><dt>Malayalam</dt><dd lang="ml">നന്ദി</dd></div>
+            <div><dt>Hindi</dt><dd lang="hi">धन्यवाद</dd></div>
+            <div><dt>Tamil</dt><dd lang="ta">நன்றி</dd></div>
+          </dl>
+          <figcaption id="hero-caption">Illustration of the planned pipeline. Not live output.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sb-section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>What SignBridge does</h2>
+      <p>Each feature is marked by where it stands today, so you always know what is working and what is still being built.</p>
+    </div>
+    <div class="feature-list">
+      <article class="feature">
+        <i class="bi bi-camera-video feature-icon" aria-hidden="true"></i>
+        <div>
+          <h3>Camera workspace <span class="tag tag-live">In prototype</span></h3>
+          <p>Opens your webcam in the browser and shows camera status, recognised text and confidence in one place. Runs in demo mode for now.</p>
+        </div>
+      </article>
+      <article class="feature">
+        <i class="bi bi-translate feature-icon" aria-hidden="true"></i>
+        <div>
+          <h3>Four output languages <span class="tag tag-live">In prototype</span></h3>
+          <p>Choose English, Malayalam, Hindi or Tamil. Your choice is remembered on every page.</p>
+        </div>
+      </article>
+      <article class="feature">
+        <i class="bi bi-volume-up feature-icon" aria-hidden="true"></i>
+        <div>
+          <h3>Speak aloud <span class="tag tag-live">In prototype</span></h3>
+          <p>Reads any text out loud using your browser's speech voices, in the selected language where your device has a voice for it.</p>
+        </div>
+      </article>
+      <article class="feature">
+        <i class="bi bi-chat-dots feature-icon" aria-hidden="true"></i>
+        <div>
+          <h3>Two-way conversation <span class="tag tag-live">In prototype</span></h3>
+          <p>The signer's text appears on one side. The other person types a reply in large, clear text and can have it spoken.</p>
+        </div>
+      </article>
+      <article class="feature">
+        <i class="bi bi-clock-history feature-icon" aria-hidden="true"></i>
+        <div>
+          <h3>Recognition history <span class="tag tag-live">In prototype</span></h3>
+          <p>Keeps a record of recognised text with its language, time and mode, and lets you clear it whenever you want.</p>
+        </div>
+      </article>
+      <article class="feature">
+        <i class="bi bi-hand-index-thumb feature-icon" aria-hidden="true"></i>
+        <div>
+          <h3>Real ISL recognition and custom gestures <span class="tag tag-planned">Planned</span></h3>
+          <p>Hand landmark detection, a trained gesture model, sentence formation and gestures that adapt to each user. These come in later development phases.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sb-section sb-section-tint" id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>Four steps from a sign to a spoken sentence.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-no" aria-hidden="true">1</span>
+        <h3>Show a sign</h3>
+        <p>Start the camera in your browser. Video stays on your device in this prototype.</p>
+      </li>
+      <li>
+        <span class="step-no" aria-hidden="true">2</span>
+        <h3>SignBridge reads it</h3>
+        <p>The backend recognises the gesture. In demo mode this step is simulated and clearly labelled.</p>
+      </li>
+      <li>
+        <span class="step-no" aria-hidden="true">3</span>
+        <h3>Choose a language</h3>
+        <p>The text is shown in English, Malayalam, Hindi or Tamil.</p>
+      </li>
+      <li>
+        <span class="step-no" aria-hidden="true">4</span>
+        <h3>Speak and reply</h3>
+        <p>Play the text aloud. The other person types a reply and can have it spoken too.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sb-section" id="about">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-5">
+        <div class="section-head mb-0">
+          <h2>About SignBridge</h2>
+        </div>
+      </div>
+      <div class="col-lg-7 about-text">
+        <p>Many people who use sign language find it hard to talk with people who do not know it. Interpreters are not always available, and most existing sign recognition tools focus on American Sign Language and output English only.</p>
+        <p>SignBridge is a BCA final-year project that aims to support Indian Sign Language with output in Indian languages, a two-way conversation panel, and gestures that adapt to each user.</p>
+        <p>This first version is a working foundation. The web application, database, translation and speech features are real. The gesture recognition is a labelled demo, and the machine learning model will be added step by step.</p>
+        <a class="btn btn-sb-outline" href="{{ url_for('pages.dashboard') }}">Open the dashboard</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

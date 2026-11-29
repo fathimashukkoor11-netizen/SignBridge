@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Recognize | SignBridge{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1 class="page-title">Recognition workspace</h1>
+    <p class="page-lead">Turn on your camera and sign in front of it. Recognised text appears on the right.</p>
+  </div>
+</section>
+
+<section class="sb-section pt-0">
+  <div class="container">
+
+    <div class="demo-banner" role="note">
+      <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+      <p class="mb-0"><strong>Demo mode.</strong> No Indian Sign Language model is loaded yet, so gestures are not being recognised. The camera preview, controls and layout are real. Press <strong>Run demo recognition</strong> to try the full flow with a sample phrase from the server.</p>
+    </div>
+
+    <div class="row gy-4">
+      <!-- Camera -->
+      <div class="col-lg-7">
+        <div class="panel p-3">
+          <div class="stage" id="stage" data-state="off">
+            <video id="video" autoplay playsinline muted aria-label="Live camera preview"></video>
+            <div class="stage-empty" id="stage-empty">
+              <i class="bi bi-camera-video-off" aria-hidden="true"></i>
+              <p class="mb-0">Camera is off</p>
+            </div>
+            <span class="status-pill" id="status-pill"><span class="dot" aria-hidden="true"></span><span id="status-text">Camera off</span></span>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="button" class="btn btn-sb" id="btn-start"><i class="bi bi-camera-video me-2"></i>Start camera</button>
+            <button type="button" class="btn btn-sb-outline" id="btn-stop" disabled><i class="bi bi-stop-circle me-2"></i>Stop camera</button>
+          </div>
+          <p class="form-text mt-2 mb-0">Your browser will ask for camera permission. Video is shown on this page only and is not uploaded or stored.</p>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="col-lg-5">
+        <div class="panel mb-4">
+          <div class="panel-head">
+            <h2 class="panel-title">Recognised gesture</h2>
+            <span class="tag tag-demo" id="mode-tag">Demo mode</span>
+          </div>
+
+          <div class="result-box" aria-live="polite">
+            <p class="result-text is-empty" id="result-text">No gesture recognised yet</p>
+          </div>
+          <p class="form-text mt-2 mb-0" id="result-note" hidden>Demo result: a sample phrase from the server. It was not read from the camera.</p>
+          <button type="button" class="btn btn-sb-outline mt-3" id="btn-demo"><i class="bi bi-play-circle me-2"></i>Run demo recognition</button>
+
+          <div class="confidence mt-3">
+            <div class="d-flex justify-content-between small">
+              <span id="conf-label">Confidence</span>
+              <span id="conf-value">Not available in demo mode</span>
+            </div>
+            <div class="progress sb-progress" role="progressbar" aria-labelledby="conf-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="conf-bar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          {% set select_id = 'rec-lang' %}
+          {% include "_language_select.html" %}
+
+          <div class="translated-box mt-3">
+            <p class="small text-muted mb-1">Translated text</p>
+            <p class="translated-text is-empty" id="translated-text">Translated text will appear here.</p>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="button" class="btn btn-sb" id="btn-speak" disabled><i class="bi bi-volume-up me-2"></i>Speak</button>
+            <button type="button" class="btn btn-sb-outline" id="btn-clear" disabled>Clear</button>
+            <button type="button" class="btn btn-sb-outline" id="btn-reset">Reset</button>
+          </div>
+          <p class="form-text mt-2 mb-0"><strong>Clear</strong> removes the recognised text. <strong>Reset</strong> also stops the camera and restores the defaults.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+<script src="{{ url_for('static', filename='js/speech.js') }}"></script>
+<script src="{{ url_for('static', filename='js/recognize.js') }}"></script>
+{% endblock %}

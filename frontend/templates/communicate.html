@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Communicate | SignBridge{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1 class="page-title">Two-way conversation</h1>
+    <p class="page-lead">The signer's text appears on the left. The other person types a reply on the right.</p>
+  </div>
+</section>
+
+<section class="sb-section pt-0">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Signer side -->
+      <div class="col-lg-6">
+        <div class="panel h-100">
+          <div class="panel-head">
+            <h2 class="panel-title"><i class="bi bi-hand-index-thumb me-2" aria-hidden="true"></i>Signer</h2>
+            <span class="tag tag-demo">Demo mode</span>
+          </div>
+          <div class="result-box">
+            <p class="result-text is-empty" id="signer-text">No recognised text yet. Recognise a gesture in the workspace and it will show here.</p>
+          </div>
+          <div class="translated-box mt-3" id="signer-translated-box" hidden>
+            <p class="small text-muted mb-1" id="signer-translated-label"></p>
+            <p class="translated-text" id="signer-translated"></p>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-sb-outline" href="{{ url_for('pages.recognize') }}">Open workspace</a>
+            <button type="button" class="btn btn-sb" id="btn-speak-signer" disabled><i class="bi bi-volume-up me-2"></i>Speak</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other person -->
+      <div class="col-lg-6">
+        <div class="panel h-100">
+          <div class="panel-head">
+            <h2 class="panel-title"><i class="bi bi-keyboard me-2" aria-hidden="true"></i>Reply</h2>
+            <div class="lang-inline">
+              {% set select_id = 'com-lang' %}
+              {% set select_label = 'Reply language' %}
+              {% include "_language_select.html" %}
+            </div>
+          </div>
+
+          <label class="form-label sb-label" for="reply-input">Type a reply</label>
+          <textarea class="form-control sb-input" id="reply-input" rows="3" maxlength="500" placeholder="Type your message here"></textarea>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <span class="form-text" id="reply-count">0 / 500</span>
+            <button type="button" class="btn btn-sb" id="btn-send" disabled>Show reply</button>
+          </div>
+
+          <h3 class="h6 sb-subhead mt-4">Conversation</h3>
+          <div class="thread" id="thread" aria-live="polite">
+            <div class="empty empty-sm" id="thread-empty">
+              <i class="bi bi-chat-dots" aria-hidden="true"></i>
+              <p class="mb-0">Replies you show will appear here in large text.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sb-outline mt-3" id="btn-clear-thread" disabled>Clear conversation</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/speech.js') }}"></script>
+<script src="{{ url_for('static', filename='js/communicate.js') }}"></script>
+{% endblock %}

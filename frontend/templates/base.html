@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SignBridge{% endblock %}</title>
+  <meta name="description" content="SignBridge turns Indian Sign Language gestures into text and speech in English, Malayalam, Hindi and Tamil.">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+
+  <!-- Fonts: Sora (headings), Figtree (body) and Noto fonts so Malayalam, Hindi and Tamil display correctly -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Sora:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 (grid, navbar) and Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="sb-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
+      <a class="navbar-brand sb-brand" href="{{ url_for('pages.index') }}">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2547C9"/><path d="M5 21c4-9 18-9 22 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="5.5" cy="21" r="2.6" fill="#E89B0C"/><circle cx="26.5" cy="21" r="2.6" fill="#E89B0C"/></svg>
+        <span>SignBridge</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        {% set ep = request.endpoint %}
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'pages.index' }}" href="{{ url_for('pages.index') }}">Home</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'pages.dashboard' }}" href="{{ url_for('pages.dashboard') }}">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'pages.recognize' }}" href="{{ url_for('pages.recognize') }}">Recognize</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'pages.communicate' }}" href="{{ url_for('pages.communicate') }}">Communicate</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'pages.history' }}" href="{{ url_for('pages.history') }}">History</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-sb" href="{{ url_for('pages.recognize') }}">Start communicating</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="sb-footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <p class="sb-footer-brand">SignBridge</p>
+          <p class="sb-footer-text">{{ project.full_title }}</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <p class="sb-footer-title">Pages</p>
+          <ul class="list-unstyled sb-footer-links">
+            <li><a href="{{ url_for('pages.dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('pages.recognize') }}">Recognize</a></li>
+            <li><a href="{{ url_for('pages.communicate') }}">Communicate</a></li>
+            <li><a href="{{ url_for('pages.history') }}">History</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <p class="sb-footer-title">Project</p>
+          <ul class="list-unstyled sb-footer-text mb-0">
+            <li>{{ project.course }}</li>
+            <li>{{ project.college }}</li>
+            <li>Developed by {{ project.student }}</li>
+            <li>Guide: {{ project.guide }}</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sb-footer-note">Prototype version. Gesture recognition runs in demo mode until the Indian Sign Language model is trained.</p>
+    </div>
+  </footer>
+
+  <!-- Messages for the user (errors, confirmations). Screen readers announce changes here. -->
+  <div id="sb-toast" class="sb-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
